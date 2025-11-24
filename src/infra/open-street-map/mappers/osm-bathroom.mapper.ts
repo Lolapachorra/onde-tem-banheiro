@@ -7,7 +7,7 @@ export class OsmBathroomMapper {
     const tags = osmNode.tags || {};
 
     return Bathroom.restore({
-      id: `osm:${osmNode.id}`,
+      id: osmNode.id,
       location: {
         lat: osmNode.lat,
         lng: osmNode.lon,
@@ -31,7 +31,7 @@ export class OsmBathroomMapper {
       hasSoap: this.mapBoolean(tags.soap),
       operator: tags.operator,
       source: 'osm',
-      sourceId: osmNode.id.toString(),
+      sourceId: osmNode.id,
       verifiedAt: undefined,
       contributedBy: undefined,
       createdAt: new Date(),

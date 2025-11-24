@@ -2,7 +2,7 @@ import { ILocation } from 'src/domain/helpers/interfaces/location.interface';
 import { BathroomGenderEnum } from '../enums/gender.enum';
 
 type BathroomProps = {
-  id: string;
+  id: number;
   location: ILocation;
   name?: string;
   address?: string;
@@ -19,7 +19,7 @@ type BathroomProps = {
   hasSoap?: boolean;
   operator?: string;
   source: 'osm' | 'user-contributed';
-  sourceId?: string;
+  sourceId?: number;
   verifiedAt?: Date;
   contributedBy?: string;
   createdAt?: Date;
@@ -27,7 +27,7 @@ type BathroomProps = {
 };
 
 export class Bathroom {
-  private _id: string;
+  private _id: number;
   private _location: ILocation;
   private _name?: string;
   private _address?: string;
@@ -44,7 +44,7 @@ export class Bathroom {
   private _hasSoap?: boolean;
   private _operator?: string;
   private _source: 'osm' | 'user-contributed';
-  private _sourceId?: string;
+  private _sourceId?: number;
   private _verifiedAt?: Date;
   private _contributedBy?: string;
   private _createdAt?: Date;
