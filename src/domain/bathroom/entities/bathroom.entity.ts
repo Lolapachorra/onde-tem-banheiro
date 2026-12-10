@@ -1,8 +1,11 @@
-import { ILocation } from 'src/domain/helpers/interfaces/location.interface';
-import { BathroomGenderEnum } from '../enums/gender.enum';
+import { randomUUID } from 'node:crypto';
+import type { ILocation } from '../../shared/interfaces/location';
+import type { Serializable } from '../../shared/interfaces/serializable';
+import type { BathroomSource } from '../enums/bathroom-source.enum';
+import type { BathroomGenderEnum } from '../enums/gender.enum';
 
-type BathroomProps = {
-  id: number;
+export type BathroomProps = {
+  id: string;
   location: ILocation;
   name?: string;
   address?: string;
@@ -18,37 +21,39 @@ type BathroomProps = {
   hasPaperSupplied?: boolean;
   hasSoap?: boolean;
   operator?: string;
-  source: 'osm' | 'user-contributed';
-  sourceId?: number;
+  source: BathroomSource;
+  sourceId?: string;
   verifiedAt?: Date;
   contributedBy?: string;
   createdAt?: Date;
   updatedAt?: Date;
 };
 
-export class Bathroom {
-  private _id: number;
-  private _location: ILocation;
-  private _name?: string;
-  private _address?: string;
-  private _isPublic?: boolean;
-  private _isAccessible?: boolean;
-  private _hasBabyChanging?: boolean;
-  private _requiresPayment?: boolean;
-  private _requiresKey?: boolean;
-  private _openingHours?: string;
-  private _gender?: BathroomGenderEnum;
-  private _level?: string;
-  private _hasHandwashing?: boolean;
-  private _hasPaperSupplied?: boolean;
-  private _hasSoap?: boolean;
-  private _operator?: string;
-  private _source: 'osm' | 'user-contributed';
-  private _sourceId?: number;
-  private _verifiedAt?: Date;
-  private _contributedBy?: string;
-  private _createdAt?: Date;
-  private _updatedAt?: Date;
+type CreateProps = Omit<BathroomProps, 'id' | 'createdAt' | 'updatedAt'>;
+
+export class Bathroom implements Serializable {
+  private readonly _id: string;
+  private readonly _location: ILocation;
+  private readonly _name?: string;
+  private readonly _address?: string;
+  private readonly _isPublic?: boolean;
+  private readonly _isAccessible?: boolean;
+  private readonly _hasBabyChanging?: boolean;
+  private readonly _requiresPayment?: boolean;
+  private readonly _requiresKey?: boolean;
+  private readonly _openingHours?: string;
+  private readonly _gender?: BathroomGenderEnum;
+  private readonly _level?: string;
+  private readonly _hasHandwashing?: boolean;
+  private readonly _hasPaperSupplied?: boolean;
+  private readonly _hasSoap?: boolean;
+  private readonly _operator?: string;
+  private readonly _source: BathroomSource;
+  private readonly _sourceId?: string;
+  private readonly _verifiedAt?: Date;
+  private readonly _contributedBy?: string;
+  private readonly _createdAt?: Date;
+  private readonly _updatedAt?: Date;
 
   private constructor(props: BathroomProps) {
     this._id = props.id;
@@ -75,99 +80,82 @@ export class Bathroom {
     this._updatedAt = props.updatedAt;
   }
 
+  public static create(props: CreateProps): Bathroom {
+    return new Bathroom({ ...props, id: randomUUID() });
+  }
+
   public static restore(props: BathroomProps): Bathroom {
     return new Bathroom(props);
   }
 
-  public get id() {
+  get id() {
     return this._id;
   }
-
-  public get location() {
+  get location() {
     return this._location;
   }
-
-  public get name() {
+  get name() {
     return this._name;
   }
-
-  public get address() {
+  get address() {
     return this._address;
   }
-
-  public get isPublic() {
+  get isPublic() {
     return this._isPublic;
   }
-
-  public get isAccessible() {
+  get isAccessible() {
     return this._isAccessible;
   }
-
-  public get hasBabyChanging() {
+  get hasBabyChanging() {
     return this._hasBabyChanging;
   }
-
-  public get requiresPayment() {
+  get requiresPayment() {
     return this._requiresPayment;
   }
-
-  public get requiresKey() {
+  get requiresKey() {
     return this._requiresKey;
   }
-
-  public get openingHours() {
+  get openingHours() {
     return this._openingHours;
   }
-
-  public get gender() {
+  get gender() {
     return this._gender;
   }
-
-  public get level() {
+  get level() {
     return this._level;
   }
-
-  public get hasHandwashing() {
+  get hasHandwashing() {
     return this._hasHandwashing;
   }
-
-  public get hasPaperSupplied() {
+  get hasPaperSupplied() {
     return this._hasPaperSupplied;
   }
-
-  public get hasSoap() {
+  get hasSoap() {
     return this._hasSoap;
   }
-
-  public get operator() {
+  get operator() {
     return this._operator;
   }
-
-  public get source() {
+  get source() {
     return this._source;
   }
-
-  public get sourceId() {
+  get sourceId() {
     return this._sourceId;
   }
-
-  public get verifiedAt() {
+  get verifiedAt() {
     return this._verifiedAt;
   }
-
-  public get contributedBy() {
+  get contributedBy() {
     return this._contributedBy;
   }
-
-  public get createdAt() {
+  get createdAt() {
     return this._createdAt;
   }
-
-  public get updatedAt() {
+  get updatedAt() {
     return this._updatedAt;
   }
 
-  public toJson(): BathroomProps {
+  toJSON() {
     return {
       id: this._id,
       location: this._location,

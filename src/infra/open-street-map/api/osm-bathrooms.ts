@@ -1,46 +1,53 @@
-export interface OSMNode {
+export type OSMElementType = 'node' | 'way' | 'relation';
+
+export interface OSMTags {
+  name?: string;
+  amenity?: string;
+  fee?: string;
+  key?: string;
+  locked?: string;
+  centralkey?: string;
+  access?: string;
+  wheelchair?: string;
+  changing_table?: string;
+  'toilets:changing_table'?: string;
+  unisex?: string;
+  male?: string;
+  female?: string;
+  opening_hours?: string;
+  level?: string;
+  'toilets:handwashing'?: string;
+  'toilets:paper_supplied'?: string;
+  toilets_paper_supplied?: string;
+  soap?: string;
+  operator?: string;
+  'addr:street'?: string;
+  'addr:housenumber'?: string;
+  'addr:city'?: string;
+  'addr:postcode'?: string;
+  'addr:state'?: string;
+  [key: string]: string | undefined;
+}
+
+/**
+ * Elemento devolvido por `out tags center meta`. Nodes trazem `lat`/`lon`;
+ * ways e relations trazem `center`.
+ */
+export interface OSMElement {
+  type: OSMElementType;
   id: number;
-  lat: number;
-  lon: number;
-  tags?: {
-    name?: string;
-    amenity?: string;
-    fee?: 'yes' | 'no';
-    key?: 'yes' | 'no';
-    locked?: 'yes' | 'no';
-    centralkey?: string;
-    access?:
-      | 'yes'
-      | 'customers'
-      | 'private'
-      | 'permissive'
-      | 'centralkey'
-      | 'no'
-      | 'destination';
-    wheelchair?: 'yes' | 'no' | 'limited' | 'designated';
-    changing_table?: 'yes' | 'no';
-    'toilets:changing_table'?: 'yes' | 'no';
-    unisex?: 'yes' | 'no';
-    male?: 'yes' | 'no';
-    female?: 'yes' | 'no';
-    opening_hours?: string;
-    level?: string;
-    'toilets:handwashing'?: 'yes' | 'no';
-    'toilets:paper_supplied'?: 'yes' | 'no';
-    toilets_paper_supplied?: 'yes' | 'no';
-    soap?: 'yes' | 'no';
-    operator?: string;
-    'addr:street'?: string;
-    'addr:housenumber'?: string;
-    'addr:city'?: string;
-    'addr:postcode'?: string;
-    'addr:state'?: string;
-    [key: string]: any;
-  };
+  lat?: number;
+  lon?: number;
+  center?: { lat: number; lon: number };
+  timestamp?: string;
+  tags?: OSMTags;
 }
 
 export interface OSMResponse {
   version: number;
   generator: string;
-  elements: OSMNode[];
+  osm3s?: { timestamp_osm_base?: string };
+  /** O Overpass devolve HTTP 200 com `remark` quando a consulta falha no meio. */
+  remark?: string;
+  elements: OSMElement[];
 }
