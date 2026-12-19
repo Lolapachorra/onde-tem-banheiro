@@ -1,0 +1,51 @@
+name: Sync OSM bathrooms
+
+# Importa diariamente os banheiros do OSM para o banco.
+# Roda aqui e não na API porque a instância do Render dorme quando fica ociosa.
+
+on:
+  schedule:
+    - cron: "0 7 * * *" # 04:00 em Brasília
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: "Estados separados por espaço (vazio = todos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-osm
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      - name: Build
+        run: yarn build
+
+      - name: Sync
+        env:
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+          OVERPASS_URLS: https://maps.mail.ru/osm/tools/overpass/api/interpreter,https://overpass.private.coffee/api/interpreter
+          REGIONS: ${{ inputs.regions }}
+        run: |
+          if [ -z "$POSTGRES_URL" ]; then
+            echo "::error::The POSTGRES_URL secret is not set."
+            exit 1
+          fi
+          node dist/scripts/sync-osm.js $REGIONS
