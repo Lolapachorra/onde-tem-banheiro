@@ -9,6 +9,9 @@ export const ondeTemBanheiroDataSourceOptions: DataSourceOptions = {
   url: ApplicationEnv.PostgreUrl,
   entities: [BathroomTypeormEntity],
   migrations: [path.resolve(__dirname, 'migrations', '*.js')],
+  ssl: {
+    rejectUnauthorized: false,
+  },
 };
 
 export const OndeTemBanheiroDataSource = new DataSource(ondeTemBanheiroDataSourceOptions);
